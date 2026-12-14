@@ -1,0 +1,51 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header, cards, footer */
+}
+
+header,
+footer {
+  flex-shrink: 0; /* keep their natural height */
+}
+
+.cards {
+  min-height: 0; /* lets it shrink instead of overflowing */
+  display: flex; /* your existing card row */
+  flex-direction: column;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  font-size: 1.75rem;
+  justify-content: space-between;
+}
+
+.lock-icon {
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+}
+
+@media screen and (min-width: 720px) {
+  .cards {
+    flex-direction: row;
+  }
+  .card {
+    justify-content: center;
+    gap: 1rem;
+    flex-direction: column-reverse;
+  }
+}
